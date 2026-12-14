@@ -53,14 +53,6 @@ export default function Footer() {
               </li>
               <li>
                 <Link
-                  to="/return-policy"
-                  className="text-secondary text-decoration-none small"
-                >
-                  Return Policy
-                </Link>
-              </li>
-              <li>
-                <Link
                   to="/shipping-policy"
                   className="text-secondary text-decoration-none small"
                 >

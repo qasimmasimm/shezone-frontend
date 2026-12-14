@@ -8,9 +8,8 @@ export default function Shipping() {
         <section className="col-12 col-md-9 col-lg-7 col-xl-6 col-xxl-5 px-4 px-md-3">
           <header className="mb-4">
             <h1 className="fs-2 fw-normal mb-3">Shipping Policy</h1>
-
             <p className="small text-secondary lh-base mb-0">
-              At ELYNOR, we aim to provide a safe, secure, and reliable shipping
+              At She Zone, we aim to provide a safe, secure, and reliable shipping
               experience. Every order is handled with care to ensure your
               products reach you safely.
             </p>
@@ -68,27 +67,16 @@ export default function Shipping() {
               </p>
 
               <div className="small text-secondary">
-                <p className="mb-2">
-                  Email:
-                  <br />
-                  <a
-                    href="mailto:amaltahir404@gmail.com"
-                    className="text-dark text-decoration-none"
-                  >
-                    amaltahir404@gmail.com
-                  </a>
-                </p>
-
                 <p className="mb-0">
                   WhatsApp / Phone:
                   <br />
                   <a
-                    href="https://wa.me/923139576383"
+                    href="https://wa.me/923334483175"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="text-dark text-decoration-none"
                   >
-                    +92 313 9576383
+                    +92 333 4483175
                   </a>
                 </p>
               </div>
@@ -97,7 +85,7 @@ export default function Shipping() {
 
           <div className="mt-4 pt-3 border-top">
             <p className="small text-secondary lh-base mb-0">
-              Thank you for choosing ELYNOR. We appreciate your trust and look
+              Thank you for choosing She Zone. We appreciate your trust and look
               forward to delivering a great shopping experience.
             </p>
           </div>
@@ -107,7 +95,7 @@ export default function Shipping() {
               ← Back to Home
             </Link>
 
-            <span className="small fw-medium text-dark">ELYNOR</span>
+            <span className="small fw-medium text-dark">She Zone</span>
           </div>
         </section>
       </div>

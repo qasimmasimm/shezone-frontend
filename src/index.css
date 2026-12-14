@@ -389,12 +389,58 @@ label,
   color: #fff;
   font-size: 12px;
   letter-spacing: 0.3px;
+  height: 35px;
+  overflow: hidden;
+  position: relative;
 }
+
 .top-bar a {
   color: #fff;
   font-size: 12px;
   font-weight: 600;
   text-underline-offset: 3px;
+}
+
+.announcement-track {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  animation: verticalScroll var(--scroll-duration) linear infinite;
+}
+
+.announcement-item {
+  flex: 0 0 35px;
+  height: 35px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+@keyframes verticalScroll {
+  from {
+    transform: translateY(0);
+  }
+
+  to {
+    transform: translateY(calc(var(--item-count) * -35px));
+  }
+}
+
+.top-bar:hover .announcement-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .announcement-track {
+    animation: none;
+  }
+
+  .announcement-item:nth-child(n + 2) {
+    display: none;
+  }
 }
 .she-navbar {
   background: #fff;
@@ -891,5 +937,85 @@ label,
   .notfound-box {
     width: 90vw;
     min-height: 400px;
+  }
+}
+/* Hero Section */
+/* FAQ Section */
+.faq-section {
+  background: #fff;
+}
+
+.faq-category {
+  max-width: 850px;
+  margin: 0 auto 38px;
+}
+
+.faq-category h3 {
+  font-size: 21px;
+  line-height: 28px;
+  margin-bottom: 18px;
+}
+
+/* Bootstrap Accordion Customization */
+.faq-accordion {
+  --bs-accordion-border-color: #e8e8e8;
+  --bs-accordion-border-radius: 0;
+  --bs-accordion-inner-border-radius: 0;
+  --bs-accordion-btn-focus-box-shadow: none;
+  --bs-accordion-active-bg: #faf9f7;
+  --bs-accordion-active-color: #000;
+}
+
+.faq-accordion .accordion-item {
+  border-left: 0;
+  border-right: 0;
+  border-radius: 0;
+}
+
+.faq-accordion .accordion-button {
+  font-family: var(--font-heading);
+  font-size: 17px;
+  font-weight: 500;
+  padding: 20px 18px;
+  color: #171717;
+  background: #fff;
+  box-shadow: none;
+}
+
+.faq-accordion .accordion-button:not(.collapsed) {
+  background: #faf9f7;
+  color: #000;
+  box-shadow: none;
+}
+
+.faq-accordion .accordion-button::after {
+  background-size: 14px;
+  width: 16px;
+  height: 16px;
+}
+
+.faq-accordion .accordion-body {
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 25px;
+  color: #666;
+  padding: 5px 18px 22px;
+  background: #faf9f7;
+}
+/* Responsive */
+@media (max-width: 767.98px) {
+  .faq-category {
+    margin-bottom: 30px;
+  }
+  .faq-category h3 {
+    font-size: 19px;
+  }
+  .faq-accordion .accordion-button {
+    font-size: 15px;
+    padding: 17px 12px;
+  }
+  .faq-accordion .accordion-body {
+    padding: 5px 12px 18px;
+    font-size: 13px;
   }
 }

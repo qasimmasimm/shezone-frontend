@@ -1,4 +1,3 @@
-
 import { createContext, useState, useEffect, useMemo } from "react";
 
 export const CategoryContext = createContext({

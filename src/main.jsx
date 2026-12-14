@@ -8,6 +8,7 @@ import UserProvider from "./context/UserContext.jsx";
 import CategoryProvider from "./context/categoriesContext.jsx";
 import BannerProvider from "./context/bannerContext.jsx";
 import ProductsProvider from "./context/ProductContext.jsx";
+import AnnouncementProvider from "./context/announcemnetbar.context.jsx";
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>
@@ -16,7 +17,9 @@ createRoot(document.getElementById("root")).render(
         <CategoryProvider>
           <BannerProvider>
             <ProductsProvider>
-              <App />
+              <AnnouncementProvider>
+                <App />
+              </AnnouncementProvider>
             </ProductsProvider>
           </BannerProvider>
         </CategoryProvider>

@@ -5,7 +5,7 @@ const sections = [
   {
     title: "1. Information We Collect",
     content:
-      "When you interact with ELYNOR, we may collect personal information that you voluntarily provide, including your full name, email address, phone number, billing address, shipping address, account credentials, order details, preferences, product interests, communication history, and customer service requests. This information is used to provide our services and process your purchases. Some information may be required to complete an order.",
+      "When you interact with She Zone, we may collect personal information that you voluntarily provide, including your full name, email address, phone number, billing address, shipping address, account credentials, order details, preferences, product interests, communication history, and customer service requests. This information is used to provide our services and process your purchases. Some information may be required to complete an order.",
   },
   {
     title: "2. Automatically Collected Information",
@@ -15,12 +15,12 @@ const sections = [
   {
     title: "3. How We Use Your Information",
     content:
-      "ELYNOR may use collected information to process and fulfill orders, arrange deliveries, respond to inquiries, provide order updates, handle returns and exchanges, improve our products, maintain our website, prevent fraudulent activity, and provide customer support. We may also use information to understand customer preferences, personalize your shopping experience, analyze website performance, and improve our services.",
+      "She Zone may use collected information to process and fulfill orders, arrange deliveries, respond to inquiries, provide order updates, handle returns and exchanges, improve our products, maintain our website, prevent fraudulent activity, and provide customer support. We may also use information to understand customer preferences, personalize your shopping experience, analyze website performance, and improve our services.",
   },
 {
   title: "4. Orders, Payments, and Transactions",
   content:
-    "ELYNOR offers Cash on Delivery (COD) and advance payments through JazzCash, Easypaisa, or bank transfer. Our team may contact customers via WhatsApp, with their permission, to share payment details and confirm transactions. Customers may share payment receipts or transaction references for order verification. We use this information only to process orders, confirm payments, and arrange deliveries."
+    "She Zone offers Cash on Delivery (COD) and advance payments through JazzCash, Easypaisa, or bank transfer. Our team may contact customers via WhatsApp, with their permission, to share payment details and confirm transactions. Customers may share payment receipts or transaction references for order verification. We use this information only to process orders, confirm payments, and arrange deliveries."
 },
   {
     title: "5. Cookies and Similar Technologies",
@@ -30,12 +30,12 @@ const sections = [
   {
     title: "6. Sharing of Personal Information",
     content:
-      "We may share necessary information with trusted service providers who help operate our business. These may include payment processors, delivery and logistics companies, website hosting providers, analytics services, technology providers, and customer support platforms. Such parties should only access information necessary to perform their services. We may also disclose information when required by law or when reasonably necessary to protect the rights, safety, property, and security of ELYNOR, our customers, or others.",
+      "We may share necessary information with trusted service providers who help operate our business. These may include payment processors, delivery and logistics companies, website hosting providers, analytics services, technology providers, and customer support platforms. Such parties should only access information necessary to perform their services. We may also disclose information when required by law or when reasonably necessary to protect the rights, safety, property, and security of She Zone, our customers, or others.",
   },
 {
   title: "7. Marketing and Promotional Communications",
   content:
-    "ELYNOR may occasionally contact customers through WhatsApp or phone, with their permission, to share product updates, new collections, and special offers. Customers can opt out of promotional messages at any time. We may still send necessary order confirmations, payment updates, and delivery notifications."
+    "She Zone may occasionally contact customers through WhatsApp or phone, with their permission, to share product updates, new collections, and special offers. Customers can opt out of promotional messages at any time. We may still send necessary order confirmations, payment updates, and delivery notifications."
 },
   {
     title: "8. Data Security and Protection",
@@ -55,22 +55,22 @@ const sections = [
   {
     title: "11. Third-Party Websites and Services",
     content:
-      "Our website may include links to WhatsApp, email (mailto), Instagram, and other third-party services. These services operate independently and have their own privacy policies and data practices. ELYNOR is not responsible for how these platforms collect, use, or protect your personal information. We recommend reviewing their privacy policies before sharing personal information with them."
+      "Our website may include links to WhatsApp, email (mailto), Instagram, and other third-party services. These services operate independently and have their own privacy policies and data practices. She Zone is not responsible for how these platforms collect, use, or protect your personal information. We recommend reviewing their privacy policies before sharing personal information with them."
   },
   {
     title: "12. Children's Privacy",
     content:
-      "ELYNOR does not knowingly collect personal information from children where such collection is prohibited by applicable law. If we become aware that personal information has been collected from a child in circumstances where parental or guardian consent is required, we will take reasonable steps to investigate and address the situation, including deleting the information where appropriate.",
+      "She Zone does not knowingly collect personal information from children where such collection is prohibited by applicable law. If we become aware that personal information has been collected from a child in circumstances where parental or guardian consent is required, we will take reasonable steps to investigate and address the situation, including deleting the information where appropriate.",
   },
   {
     title: "13. Changes to This Privacy Policy",
     content:
-      "ELYNOR may update or modify this Privacy Policy from time to time to reflect changes in our business operations, website functionality, service providers, legal obligations, or privacy practices. Updated versions will be published on this page with a revised Last Updated date. We encourage you to review this page periodically.",
+      "She Zone may update or modify this Privacy Policy from time to time to reflect changes in our business operations, website functionality, service providers, legal obligations, or privacy practices. Updated versions will be published on this page with a revised Last Updated date. We encourage you to review this page periodically.",
   },
   {
     title: "16. Contact Us",
     content:
-      "If you have questions, concerns, requests, or complaints regarding this Privacy Policy or the way ELYNOR handles your personal information, you can contact our team using the email address or phone number provided below. We will make reasonable efforts to review and respond to privacy-related requests.",
+      "If you have questions, concerns, requests, or complaints regarding this Privacy Policy or the way She Zone handles your personal information, you can contact our team using the email address or phone number provided below. We will make reasonable efforts to review and respond to privacy-related requests.",
   },
 ];
 
@@ -82,8 +82,8 @@ export default function Privacy() {
           <header className="mb-4">
             <h1 className="fs-2 fw-normal mb-3">Privacy Policy</h1>
 
-            <p className="small text-secondary lh-base mb-3">
-              At ELYNOR, your privacy is important to us. We believe trust is an
+            <p className="small text-secondary lh-base mb-3">She Zone
+              At She Zone, your privacy is important to us. We believe trust is an
               essential part of every relationship between a brand and its
               customers. This Privacy Policy explains how we collect, use,
               store, process, and protect your personal information when you
@@ -140,7 +140,7 @@ export default function Privacy() {
 
           <div className="mt-4 pt-3 border-top">
             <p className="small text-secondary lh-base mb-0">
-              At ELYNOR, we value your trust and remain committed to creating a
+              At She Zone, we value your trust and remain committed to creating a
               secure, transparent, and reliable shopping experience. Protecting
               your personal information remains an important part of our
               commitment to you.
@@ -152,7 +152,7 @@ export default function Privacy() {
               ← Back to Home
             </Link>
 
-            <span className="small fw-medium text-dark">ELYNOR</span>
+            <span className="small fw-medium text-dark">She Zone</span>
           </div>
         </section>
       </div>

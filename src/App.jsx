@@ -12,6 +12,9 @@ const Categories = lazy(() => import("./pages/categories.jsx"));
 const Checkout = lazy(() => import("./pages/Checkout.jsx"));
 const About=lazy(()=>import("./pages/about.jsx"));
 const Contact=lazy(()=>import("./pages/contact.jsx"));
+const Privacy=lazy(()=>import("./pages/privacypolicy.jsx"))
+const Shipping=lazy(()=>import("./pages/shipping.jsx"))
+const FAQ=lazy(()=>import("./pages/FAQ.jsx"))
 
 const Login = lazy(() => import("./pages/auth/login"));
 const Signup = lazy(() => import("./pages/auth/signup"));
@@ -32,6 +35,9 @@ function App() {
           <Route path="checkout" element={<Checkout />} />
           <Route path="about-us" element={<About />} />
           <Route path="contact-us" element={<Contact />} />
+          <Route path="privacy-policy" element={<Privacy />} />
+          <Route path="shipping-policy" element={<Shipping />} />
+          <Route path="faqs" element={<FAQ />} />
           <Route path="*" element={<Notfound />} />
         </Route>
 

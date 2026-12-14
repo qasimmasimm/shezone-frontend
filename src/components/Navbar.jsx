@@ -16,6 +16,7 @@ import { Link } from "react-router-dom";
 import Cart from "./cart";
 import { CategoryContext } from "../context/categoriesContext";
 import { ProductsContext } from "../context/ProductContext";
+import { AnnouncementContext } from "../context/announcemnetbar.context";
 import {
   getCategoryPath,
   getProductPath,
@@ -143,8 +144,15 @@ export default function NavBar() {
   const searchAreaRef = useRef(null);
 
   const { category = [] } = useContext(CategoryContext);
-  const { products = [], API_URL, cartCount, isCartOpen, openCart, closeCart } =
-    useContext(ProductsContext);
+  const {
+    products = [],
+    API_URL,
+    cartCount,
+    isCartOpen,
+    openCart,
+    closeCart,
+  } = useContext(ProductsContext);
+  const { Announcement = [] } = useContext(AnnouncementContext);
 
   const readyCategories = category.slice(0, 5);
   const collectionCategories = category.slice(5, 10);
@@ -153,7 +161,6 @@ export default function NavBar() {
   const kurtasCategory = category[11];
   const saleCategory = category[12];
 
-  // Search
   const toggleSearch = () => {
     setShowSearch((previous) => {
       if (previous) {
@@ -175,7 +182,9 @@ export default function NavBar() {
   const searchResults = searchQuery.trim()
     ? products
         .filter((product) =>
-          product.name?.toLowerCase().includes(searchQuery.trim().toLowerCase()),
+          product.name
+            ?.toLowerCase()
+            .includes(searchQuery.trim().toLowerCase()),
         )
         .slice(0, 6)
     : [];
@@ -289,9 +298,21 @@ export default function NavBar() {
 
   return (
     <div ref={searchAreaRef}>
-      <div className="top-bar text-center py-2 px-2">
-        Discover our latest drop this season.{" "}
-        <Link to={normalizeLink("new-arrivals")}>Shop now</Link>
+      <div className="top-bar">
+        <div className="announcement-track">
+          {[
+            ...(Announcement?.announcementBar || []),
+            ...(Announcement?.announcementBar || []),
+          ].map((item, index) => (
+            <div className="announcement-item" key={`${item._id}-${index}`}>
+              <span>{item.text}</span>
+
+              {item.link && (
+                <Link to={normalizeLink(item.link)}>{item.link}</Link>
+              )}
+            </div>
+          ))}
+        </div>
       </div>
 
       <Navbar
@@ -335,7 +356,10 @@ export default function NavBar() {
               >
                 <FiShoppingBag size={20} />
                 {cartCount > 0 && (
-                  <span className="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-dark" style={{ fontSize: "9px" }}>
+                  <span
+                    className="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-dark"
+                    style={{ fontSize: "9px" }}
+                  >
                     {cartCount}
                   </span>
                 )}
@@ -390,7 +414,10 @@ export default function NavBar() {
               >
                 <FiShoppingBag size={20} />
                 {cartCount > 0 && (
-                  <span className="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-dark" style={{ fontSize: "9px" }}>
+                  <span
+                    className="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-dark"
+                    style={{ fontSize: "9px" }}
+                  >
                     {cartCount}
                   </span>
                 )}
