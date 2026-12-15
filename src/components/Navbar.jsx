@@ -16,6 +16,7 @@ import { Link } from "react-router-dom";
 import Cart from "./cart";
 import { CategoryContext } from "../context/categoriesContext";
 import { ProductsContext } from "../context/ProductContext";
+import { UserContext } from "../context/UserContext";
 import { AnnouncementContext } from "../context/announcemnetbar.context";
 import {
   getCategoryPath,
@@ -153,6 +154,7 @@ export default function NavBar() {
     closeCart,
   } = useContext(ProductsContext);
   const { Announcement = [] } = useContext(AnnouncementContext);
+  const {user}=useContext(UserContext);
 
   const readyCategories = category.slice(0, 5);
   const collectionCategories = category.slice(5, 10);
@@ -344,7 +346,7 @@ export default function NavBar() {
                 <FiSearch size={20} />
               </Nav.Link>
 
-              <Nav.Link as={Link} to="/admin" aria-label="Account">
+              <Nav.Link as={Link} to={user?.role === "admin"? "/admin": "/login" } aria-label="Account">
                 <FaRegUser size={19} />
               </Nav.Link>
 
@@ -402,7 +404,7 @@ export default function NavBar() {
                 <FiSearch size={20} />
               </Nav.Link>
 
-              <Nav.Link as={Link} to="/admin" aria-label="Account">
+              <Nav.Link as={Link} to={user?.role === "admin"? "/admin": "/login" } aria-label="Account">
                 <FaRegUser size={19} />
               </Nav.Link>
 

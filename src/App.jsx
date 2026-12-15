@@ -19,7 +19,7 @@ const FAQ=lazy(()=>import("./pages/FAQ.jsx"))
 const Login = lazy(() => import("./pages/auth/login"));
 const Signup = lazy(() => import("./pages/auth/signup"));
 
-const AdminLayout = lazy(() => import("./admin/adminlayout/adminlayout"));
+const AdminLayout = lazy(() => import("./layout/adminlayout.jsx"));
 const Dashboard = lazy(() => import("./admin/pages/dashbord"));
 
 function App() {
