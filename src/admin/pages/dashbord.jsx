@@ -12,11 +12,19 @@ export default function Dashboard() {
     <>
       <div className="container-fluid py-3">
         {/* welcome section */}
-        <section className="d-flex justify-content-between">
-          <h1>Welcome Back, Admin</h1> <span>date</span>
+        <section className="d-flex justify-content-between align-items-center flex-wrap gap-2">
+          <h1>Welcome Back, Admin</h1>
+          <span className="text-secondary">
+            {new Date().toLocaleDateString("en-PK", {
+              weekday: "long",
+              day: "numeric",
+              month: "long",
+              year: "numeric",
+            })}
+          </span>
         </section>
         {/* quick check cols */}
-        <section>
+        <section className="py-4">
           <Row className="g-3">
             <Col className="bg-light p-3 rounded-2 mx-2">
               <span className="fw-semibold"> {products.length}</span>
@@ -29,14 +37,14 @@ export default function Dashboard() {
               <span>TOTAL CATEGORIES</span>
             </Col>
             <Col className="bg-light p-3 rounded-2 mx-2">
-              <span>TOTAL VISITORS</span>
+              <span className="fw-semibold"> {201}</span>
               <br />
-              201
+              <span>TOTAL VISITORS</span>
             </Col>
             <Col className="bg-light p-3 rounded-2 mx-2">
-              <span>PAGE VIEWS</span>
+              <span className="fw-semibold"> {76}</span>
               <br />
-              70
+              <span>PAGE VIEWS</span>
             </Col>
           </Row>
         </section>

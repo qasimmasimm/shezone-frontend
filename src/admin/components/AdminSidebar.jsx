@@ -40,7 +40,7 @@ export default function AdminSidebar({ onNavigate }) {
             }
           >
             <i className={`bi ${link.icon}`}></i>
-            {link.name}
+            <small>{link.name}</small>
           </NavLink>
         ))}
       </nav>

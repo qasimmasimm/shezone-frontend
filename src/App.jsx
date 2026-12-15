@@ -10,20 +10,21 @@ const Discover = lazy(() => import("./pages/discover.jsx"));
 const ProductDetailsPage = lazy(() => import("./pages/ProductDetailsPage"));
 const Categories = lazy(() => import("./pages/categories.jsx"));
 const Checkout = lazy(() => import("./pages/Checkout.jsx"));
-const About=lazy(()=>import("./pages/about.jsx"));
-const Contact=lazy(()=>import("./pages/contact.jsx"));
-const Privacy=lazy(()=>import("./pages/privacypolicy.jsx"))
-const Shipping=lazy(()=>import("./pages/shipping.jsx"))
-const FAQ=lazy(()=>import("./pages/FAQ.jsx"))
+const About = lazy(() => import("./pages/about.jsx"));
+const Contact = lazy(() => import("./pages/contact.jsx"));
+const Privacy = lazy(() => import("./pages/privacypolicy.jsx"));
+const Shipping = lazy(() => import("./pages/shipping.jsx"));
+const FAQ = lazy(() => import("./pages/FAQ.jsx"));
 
 const Login = lazy(() => import("./pages/auth/login"));
 const Signup = lazy(() => import("./pages/auth/signup"));
 
 const AdminLayout = lazy(() => import("./layout/adminlayout.jsx"));
 const Dashboard = lazy(() => import("./admin/pages/dashbord"));
+const AddProducts=lazy(()=>import("./admin/pages/addproducts.jsx"))
 
 function App() {
-  const { user } = useContext(UserContext);
+  const { user,loading } = useContext(UserContext);
   return (
     <Suspense fallback={<BrandLoader fullHeight />}>
       <Routes>
@@ -46,9 +47,20 @@ function App() {
 
         <Route
           path="/admin"
-          element={user ? <AdminLayout /> : <Navigate to="/" replace />}
+          element={
+            loading ? (
+              <div className="d-flex justify-content-center align-items-center vh-100">
+                <div className="spinner-border text-dark" />
+              </div>
+            ) : user ? (
+              <AdminLayout />
+            ) : (
+              <Navigate to="/" replace />
+            )
+          }
         >
           <Route index element={<Dashboard />} />
+          <Route path="/admin/add-products" element={<AddProducts />} />
         </Route>
       </Routes>
     </Suspense>
