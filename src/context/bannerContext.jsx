@@ -42,12 +42,10 @@ export default function BannerProvider({ children }) {
       setBanners,
       loading,
     }),
-    [banners, loading]
+    [banners, loading],
   );
 
   return (
-    <BannerContext.Provider value={value}>
-      {children}
-    </BannerContext.Provider>
+    <BannerContext.Provider value={value}>{children}</BannerContext.Provider>
   );
 }

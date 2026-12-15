@@ -53,7 +53,7 @@ export default function Dashboard() {
         <section className="my-3">
           <Row className="g-3">
             <Col className="bg-light py-5 rounded-2 mx-2 d-flex justify-content-center align-items-center">
-              <Link to={"/admin/products"} className="text-decoration-none">
+              <Link to={"/admin/add-products"} className="text-decoration-none">
                 Manage Products
               </Link>
             </Col>

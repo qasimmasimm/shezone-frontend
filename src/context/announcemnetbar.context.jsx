@@ -1,9 +1,9 @@
-import { createContext,useState,useEffect,useMemo } from "react";
+import { createContext, useState, useEffect, useMemo } from "react";
 
-export const AnnouncementContext=createContext({
-    Announcement:[],
-    setAnnouncement:()=>{},
-})
+export const AnnouncementContext = createContext({
+  Announcement: [],
+  setAnnouncement: () => {},
+});
 
 export default function AnnouncementProvider({ children }) {
   const [Announcement, setAnnouncement] = useState([]);
@@ -13,16 +13,19 @@ export default function AnnouncementProvider({ children }) {
   useEffect(() => {
     const fetchAnnouncement = async () => {
       try {
-        const res = await fetch(`${API_URL}/api/v1/announcementbar/get`);
+        const res = await fetch(
+          `${API_URL}/api/v1/announcementbar/get`
+        );
+
         const data = await res.json();
 
         if (!res.ok) {
-          throw new Error(data.message || "Failed to fetch announcementbar");
+          throw new Error(data.message || "Failed to fetch announcement");
         }
-        setAnnouncement(data );
 
+        setAnnouncement(data.announcementBar || []);
       } catch (error) {
-        console.error("announcements fetch error:", error);
+        console.error("Announcement fetch error:", error);
         setAnnouncement([]);
       }
     };
@@ -31,7 +34,10 @@ export default function AnnouncementProvider({ children }) {
   }, [API_URL]);
 
   const value = useMemo(
-    () => ({ Announcement, setAnnouncement }),
+    () => ({
+      Announcement,
+      setAnnouncement,
+    }),
     [Announcement]
   );
 

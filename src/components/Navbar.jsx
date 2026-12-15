@@ -153,8 +153,9 @@ export default function NavBar() {
     openCart,
     closeCart,
   } = useContext(ProductsContext);
-  const { Announcement = [] } = useContext(AnnouncementContext);
-  const {user}=useContext(UserContext);
+  const { Announcement } = useContext(AnnouncementContext);
+  const { user } = useContext(UserContext);
+  const announcement = Announcement?.[0];
 
   const readyCategories = category.slice(0, 5);
   const collectionCategories = category.slice(5, 10);
@@ -300,21 +301,15 @@ export default function NavBar() {
 
   return (
     <div ref={searchAreaRef}>
-      <div className="top-bar">
-        <div className="announcement-track">
-          {[
-            ...(Announcement?.announcementBar || []),
-            ...(Announcement?.announcementBar || []),
-          ].map((item, index) => (
-            <div className="announcement-item" key={`${item._id}-${index}`}>
-              <span>{item.text}</span>
-
-              {item.link && (
-                <Link to={normalizeLink(item.link)}>{item.link}</Link>
-              )}
-            </div>
-          ))}
-        </div>
+      <div className="top-bar text-center text-light py-1">
+        {announcement && (
+          <Link to={announcement.link} className="text-decoration-none">
+            <small className="fw-light">{announcement.text}</small>{" "}
+            <span className="fw-semibold text-decoration-underline ">
+              {announcement.link.split("/").pop().replaceAll("-", " ")}
+            </span>
+          </Link>
+        )}
       </div>
 
       <Navbar
@@ -346,7 +341,11 @@ export default function NavBar() {
                 <FiSearch size={20} />
               </Nav.Link>
 
-              <Nav.Link as={Link} to={user?.role === "admin"? "/admin": "/login" } aria-label="Account">
+              <Nav.Link
+                as={Link}
+                to={user?.role === "admin" ? "/admin" : "/login"}
+                aria-label="Account"
+              >
                 <FaRegUser size={19} />
               </Nav.Link>
 
@@ -404,7 +403,11 @@ export default function NavBar() {
                 <FiSearch size={20} />
               </Nav.Link>
 
-              <Nav.Link as={Link} to={user?.role === "admin"? "/admin": "/login" } aria-label="Account">
+              <Nav.Link
+                as={Link}
+                to={user?.role === "admin" ? "/admin" : "/login"}
+                aria-label="Account"
+              >
                 <FaRegUser size={19} />
               </Nav.Link>
 

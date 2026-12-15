@@ -387,61 +387,23 @@ label,
 .top-bar {
   background: #171717;
   color: #fff;
-  font-size: 12px;
-  letter-spacing: 0.3px;
-  height: 35px;
+  font-size: .1px;
+  letter-spacing: 0.5px;
+  height:30px;
   overflow: hidden;
   position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .top-bar a {
   color: #fff;
   font-size: 12px;
-  font-weight: 600;
-  text-underline-offset: 3px;
+  font-weight: 900;
+  text-decoration: none;
 }
 
-.announcement-track {
-  display: flex;
-  flex-direction: column;
-  width: 100%;
-  animation: verticalScroll var(--scroll-duration) linear infinite;
-}
-
-.announcement-item {
-  flex: 0 0 35px;
-  height: 35px;
-  width: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  white-space: nowrap;
-}
-
-@keyframes verticalScroll {
-  from {
-    transform: translateY(0);
-  }
-
-  to {
-    transform: translateY(calc(var(--item-count) * -35px));
-  }
-}
-
-.top-bar:hover .announcement-track {
-  animation-play-state: paused;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .announcement-track {
-    animation: none;
-  }
-
-  .announcement-item:nth-child(n + 2) {
-    display: none;
-  }
-}
 .she-navbar {
   background: #fff;
   padding-top: 4px;
