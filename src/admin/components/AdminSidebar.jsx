@@ -8,7 +8,7 @@ export default function AdminSidebar({ onNavigate }) {
   const links = [
     { name: "Dashboard", path: "/admin", icon: "bi-grid" },
     { name: "Add Products", path: "/admin/add-products", icon: "bi-plus-lg" },
-    { name: "Manage Products", path: "/admin/products", icon: "bi-box-seam" },
+    { name: "Manage Products", path: "/admin/products-settings", icon: "bi-box-seam" },
     { name: "Banners Settings", path: "/admin/banners", icon: "bi-images" },
     {
       name: "Announcement Bar",
@@ -18,6 +18,11 @@ export default function AdminSidebar({ onNavigate }) {
     {
       name: "Other Banners",
       path: "/admin/other-banners",
+      icon: "bi-collection",
+    },
+    {
+      name: "Back to Store",
+      path: "/",
       icon: "bi-collection",
     },
   ];

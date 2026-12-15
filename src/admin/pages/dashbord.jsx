@@ -8,6 +8,7 @@ import AdminProduct from "../components/productcard.jsx";
 export default function Dashboard() {
   const { products } = useContext(ProductsContext);
   const { category } = useContext(CategoryContext);
+
   return (
     <>
       <div className="container-fluid py-3">
@@ -82,8 +83,6 @@ export default function Dashboard() {
                     View All
                   </Link>
                 </div>
-
-                {/* Scrollable products */}
                 <div
                   style={{
                     maxHeight: "55vh",
@@ -92,7 +91,7 @@ export default function Dashboard() {
                   }}
                   className="pe-2"
                 >
-                  <AdminProduct />
+                  <AdminProduct limit={6} />
                 </div>
               </div>
             </Col>

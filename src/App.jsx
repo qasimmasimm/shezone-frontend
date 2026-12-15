@@ -22,6 +22,7 @@ const Signup = lazy(() => import("./pages/auth/signup"));
 const AdminLayout = lazy(() => import("./layout/adminlayout.jsx"));
 const Dashboard = lazy(() => import("./admin/pages/dashbord"));
 const AddProducts=lazy(()=>import("./admin/pages/addproducts.jsx"))
+const ManageProducts=lazy(()=>import("./admin/pages/manageproducts.jsx"))
 
 function App() {
   const { user,loading } = useContext(UserContext);
@@ -61,6 +62,7 @@ function App() {
         >
           <Route index element={<Dashboard />} />
           <Route path="/admin/add-products" element={<AddProducts />} />
+          <Route path="/admin/products-settings" element={<ManageProducts />} />
         </Route>
       </Routes>
     </Suspense>

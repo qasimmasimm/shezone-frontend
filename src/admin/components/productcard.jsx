@@ -1,16 +1,20 @@
 import { useContext } from "react";
 import { ProductsContext } from "../../context/ProductContext";
+import DeleteProduct from "../components/models/deleteproduct";
+import EditProducts from "../components/models/editproduct";
 
-export default function AdminProduct() {
+export default function AdminProduct({ limit }) {
   const { products, API_URL } = useContext(ProductsContext);
   const recent = [...(products || [])]
-    .sort(
-      (a, b) => new Date(b.createdAt) - new Date(a.createdAt)
-    )
-    .slice(0, 6);
+    .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+
+    const displayedProducts = limit
+    ? recent.slice(0, limit)
+    : recent;
+
   return (
     <div className="d-flex flex-column bg-white p-3 rounded-3">
-      {recent.map((product) => (
+      {displayedProducts.map((product) => (
         <div
           key={product._id}
           className="d-flex align-items-center gap-3 border-bottom pb-2"
@@ -26,13 +30,13 @@ export default function AdminProduct() {
           />
           <div className="d-flex flex-column flex-grow-1">
             <span className="fw-semibold">{product.name}</span>
-            <span className="text-secondary small">
-              Rs. {product.price}
-            </span>
+            <span className="text-secondary small">Rs. {product.price}</span>
             <span className="text-secondary small">
               Sizes: {product.sizes?.join(", ")}
             </span>
           </div>
+          <DeleteProduct product={product} />
+          <EditProducts product={product} />
         </div>
       ))}
     </div>
