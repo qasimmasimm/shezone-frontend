@@ -1,10 +1,13 @@
+
 import { useContext, useState } from "react";
 import { Button, Modal } from "react-bootstrap";
+import { FiEdit2 } from "react-icons/fi";
+
 import { ProductsContext } from "../../../context/ProductContext";
 import { CategoryContext } from "../../../context/categoriesContext";
 
 export default function EditProducts({ product }) {
-  const { refreshProducts,API_URL } = useContext(ProductsContext);
+  const { refreshProducts, API_URL } = useContext(ProductsContext);
   const { category = [] } = useContext(CategoryContext);
 
   const [show, setShow] = useState(false);
@@ -24,11 +27,10 @@ export default function EditProducts({ product }) {
     stock: 0,
   });
 
-  const getCategoryId = (value) => {
-    return typeof value === "object" && value !== null
+  const getCategoryId = (value) =>
+    typeof value === "object" && value !== null
       ? value._id
       : value || "";
-  };
 
   const handleShow = () => {
     setFormData({
@@ -47,9 +49,7 @@ export default function EditProducts({ product }) {
   };
 
   const handleClose = () => {
-    if (!loading) {
-      setShow(false);
-    }
+    if (!loading) setShow(false);
   };
 
   const handleChange = (e) => {
@@ -118,10 +118,10 @@ export default function EditProducts({ product }) {
     try {
       setLoading(true);
 
-      const API_URL = import.meta.env.VITE_API_URL.replace(/\/+$/, "");
-      const apiRoot = API_URL.endsWith("/api/v1")
-        ? API_URL
-        : `${API_URL}/api/v1`;
+      const apiBase = import.meta.env.VITE_API_URL.replace(/\/+$/, "");
+      const apiRoot = apiBase.endsWith("/api/v1")
+        ? apiBase
+        : `${apiBase}/api/v1`;
 
       const token = localStorage.getItem("token");
 
@@ -173,32 +173,56 @@ export default function EditProducts({ product }) {
 
   const images = Array.isArray(product?.images) ? product.images : [];
 
+  const getImageUrl = (img) =>
+    `${API_URL?.replace(/\/+$/, "")}/${img?.replace(/^\/+/, "")}`;
+
   return (
     <>
-      <button type="button" onClick={handleShow} title="Edit Product">
-        Edit
+      {/* Edit Button */}
+      <button
+        type="button"
+        onClick={handleShow}
+        className="btn btn-light border-0 p-2 text-secondary"
+        title="Edit Product"
+        aria-label="Edit Product"
+      >
+        <FiEdit2 size={16} />
       </button>
+
       <Modal show={show} onHide={handleClose} centered size="lg">
         <form onSubmit={handleSubmit}>
-          <Modal.Header closeButton={!loading}>
-            <Modal.Title>Edit Product</Modal.Title>
+
+          <Modal.Header closeButton={!loading} className="py-3 px-4">
+            <div>
+              <Modal.Title className="fs-5 fw-semibold">
+                Edit Product
+              </Modal.Title>
+              <small className="text-secondary">
+                Update your product information.
+              </small>
+            </div>
           </Modal.Header>
 
-          <Modal.Body>
+          <Modal.Body className="px-4 py-4">
+
             {error && (
-              <div className="alert alert-danger">
+              <div className="alert alert-danger py-2 small">
                 {error}
               </div>
             )}
 
             {success && (
-              <div className="alert alert-success">
+              <div className="alert alert-success py-2 small">
                 {success}
               </div>
             )}
-            <div className="row">
-              <div className="col-md-8 mb-3">
-                <label className="form-label">Product Name</label>
+
+            <div className="row g-3">
+
+              <div className="col-md-8">
+                <label className="form-label small fw-medium">
+                  Product Name
+                </label>
                 <input
                   type="text"
                   name="name"
@@ -208,8 +232,11 @@ export default function EditProducts({ product }) {
                   required
                 />
               </div>
-              <div className="col-md-4 mb-3">
-                <label className="form-label">Category</label>
+
+              <div className="col-md-4">
+                <label className="form-label small fw-medium">
+                  Category
+                </label>
                 <select
                   name="Category"
                   className="form-select"
@@ -218,7 +245,6 @@ export default function EditProducts({ product }) {
                   required
                 >
                   <option value="">Select category</option>
-
                   {category.map((item) => (
                     <option key={item._id} value={item._id}>
                       {item.name}
@@ -226,8 +252,11 @@ export default function EditProducts({ product }) {
                   ))}
                 </select>
               </div>
-              <div className="col-md-6 mb-3">
-                <label className="form-label">Price (PKR)</label>
+
+              <div className="col-md-4">
+                <label className="form-label small fw-medium">
+                  Price (PKR)
+                </label>
                 <input
                   type="number"
                   name="price"
@@ -238,8 +267,11 @@ export default function EditProducts({ product }) {
                   required
                 />
               </div>
-              <div className="col-md-6 mb-3">
-                <label className="form-label">Discount (%)</label>
+
+              <div className="col-md-4">
+                <label className="form-label small fw-medium">
+                  Discount (%)
+                </label>
                 <input
                   type="number"
                   name="discountPercentage"
@@ -251,8 +283,11 @@ export default function EditProducts({ product }) {
                   required
                 />
               </div>
-              <div className="col-md-6 mb-3">
-                <label className="form-label">Stock Quantity</label>
+
+              <div className="col-md-4">
+                <label className="form-label small fw-medium">
+                  Stock Quantity
+                </label>
                 <input
                   type="number"
                   name="stock"
@@ -264,23 +299,34 @@ export default function EditProducts({ product }) {
                   required
                 />
               </div>
-              <div className="col-12 mb-3">
-                <label className="form-label d-block">
+
+              <div className="col-12">
+                <label className="form-label small fw-medium d-block">
                   Available Sizes
                 </label>
-                {allowedSizes.map((size) => (
-                  <label key={size} className="me-3">
-                    <input
-                      type="checkbox"
-                      checked={formData.sizes.includes(size)}
-                      onChange={() => toggleSize(size)}
-                    />{" "}
-                    {size}
-                  </label>
-                ))}
+
+                <div className="d-flex gap-3 flex-wrap">
+                  {allowedSizes.map((size) => (
+                    <label
+                      key={size}
+                      className="d-flex align-items-center gap-2 small"
+                    >
+                      <input
+                        type="checkbox"
+                        className="form-check-input mt-0"
+                        checked={formData.sizes.includes(size)}
+                        onChange={() => toggleSize(size)}
+                      />
+                      {size}
+                    </label>
+                  ))}
+                </div>
               </div>
-              <div className="col-12 mb-3">
-                <label className="form-label">Description</label>
+
+              <div className="col-12">
+                <label className="form-label small fw-medium">
+                  Description
+                </label>
                 <textarea
                   name="description"
                   className="form-control"
@@ -290,37 +336,47 @@ export default function EditProducts({ product }) {
                   required
                 />
               </div>
+
               {images.length > 0 && (
-                <div className="col-12 mb-3">
-                  <label className="form-label">Current Images</label>
+                <div className="col-12">
+                  <label className="form-label small fw-medium">
+                    Current Images
+                  </label>
+
                   <div className="d-flex flex-wrap gap-2">
                     {images.map((img, index) => (
                       <img
                         key={index}
-                        src={`${API_URL}/${img}`}
+                        src={getImageUrl(img)}
                         alt={`Product ${index + 1}`}
-                        width="75"
+                        width="65"
                         height="75"
+                        className="rounded-2 border"
                         style={{ objectFit: "cover" }}
                       />
                     ))}
                   </div>
-                  <small className="text-muted">
+
+                  <small className="text-secondary">
                     Images cannot be changed from this form.
                   </small>
                 </div>
               )}
+
             </div>
           </Modal.Body>
-          <Modal.Footer>
+
+          <Modal.Footer className="px-4 py-3">
             <Button
               type="button"
-              variant="secondary"
+              variant="light"
+              className="border"
               onClick={handleClose}
               disabled={loading}
             >
               Cancel
             </Button>
+
             <Button
               type="submit"
               variant="dark"
@@ -329,6 +385,7 @@ export default function EditProducts({ product }) {
               {loading ? "Saving..." : "Save Changes"}
             </Button>
           </Modal.Footer>
+
         </form>
       </Modal>
     </>

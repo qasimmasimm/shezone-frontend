@@ -5,7 +5,7 @@ export default function BestSellersBanner() {
     <div className="w-100 mb-4 mb-md-5">
       <Link to="/shop/best-sellers" className="d-block w-100">
         <img
-          src="/images/b2.webp"
+          src="/images/bestseller.webp"
           alt="Best Sellers Collection"
           className="w-100 d-block object-fit-cover"
           loading="lazy"
