@@ -246,12 +246,12 @@ export default function NavBar() {
         {
           src: "/images/p1.webp",
           title: "READY TO WEAR",
-          path: "/ready-to-wear",
+          path: "/shop",
         },
         {
           src: "/images/formal-edit.webp",
           title: "FORMAL EDIT",
-          path: "/ready-to-wear/formal",
+          path: "/shop/formal-wear",
         },
       ],
     },
@@ -264,12 +264,12 @@ export default function NavBar() {
         {
           src: "/images/p3.jfif",
           title: "2 PIECE SUITS",
-          path: "/2-piece",
+          path: "/shop/2-piece-suits",
         },
         {
           src: "/images/3-piece-suits.webp",
           title: "3 PIECE SUITS",
-          path: "/3-piece",
+          path: "/shop/3-piece-suits",
         },
       ],
     },

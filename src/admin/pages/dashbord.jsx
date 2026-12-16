@@ -133,16 +133,20 @@ export default function Dashboard({ user }) {
           })}
         </Row>
       </section>
-      <Row className="g-3 max-vh-60vh">
-        <Col lg={7}>
-          <AdminProduct limit={6} />
+      <Row className="g-3 " style={{ height: "60vh" }}>
+        <Col lg={7} className="h-100 bg-white border rounded-3">
+          <div className="h-100 overflow-y-auto">
+            <AdminProduct limit={6} />
+          </div>
         </Col>
-        <Col lg={5}>
+
+        <Col lg={5} className="h-100">
           <div className="bg-white border rounded-3 p-3 p-md-4 h-100">
             <div className="d-flex justify-content-between align-items-center mb-4">
               <h6 className="fw-semibold mb-0">Website Overview</h6>
               <FiArrowUpRight size={18} className="text-secondary" />
             </div>
+
             <div className="border-bottom pb-3 mb-3">
               <div className="d-flex justify-content-between mb-2">
                 <span className="text-secondary small">Total Visitors</span>
@@ -153,6 +157,7 @@ export default function Dashboard({ user }) {
                 <span className="fw-semibold small">76</span>
               </div>
             </div>
+
             <div className="bg-light rounded-3 p-3">
               <h6 className="fw-semibold small mb-2">Store Information</h6>
               <p className="text-secondary small mb-0">
@@ -161,6 +166,7 @@ export default function Dashboard({ user }) {
                 and store banners updated.
               </p>
             </div>
+
             <Link
               to="/admin/announcement"
               className="btn btn-light border w-100 mt-3 small"

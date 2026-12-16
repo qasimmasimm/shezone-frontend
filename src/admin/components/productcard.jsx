@@ -10,13 +10,13 @@ export default function AdminProduct({ limit }) {
   );
   const displayedProducts = limit ? recent.slice(0, limit) : recent;
   return (
-    <div className="bg-white border rounded-3 p-3 p-md-4 h-100">
+    <div className="bg-white  rounded-3 p-3 p-md-4 h-100">
       <div className="d-flex justify-content-between align-items-center mb-3">
         <div>
           <h6 className="fw-semibold mb-1">Recent Products</h6>
           <small className="text-secondary">Your latest product listings</small>
         </div>
-        <span className="badge bg-light text-secondary fw-normal rounded-pill px-3 py-2">
+        <span className="badge bg- text-secondary fw-normal rounded-pill px-3 py-2">
           {displayedProducts.length} Products
         </span>
       </div>
@@ -38,7 +38,7 @@ export default function AdminProduct({ limit }) {
               />
             ) : (
               <div
-                className="bg-light rounded-2 d-flex align-items-center justify-content-center flex-shrink-0"
+                className="b rounded-2 d-flex align-items-center justify-content-center flex-shrink-0"
                 style={{ width: "55px", height: "65px" }}
               >
                 <FiPackage size={20} className="text-secondary" />
