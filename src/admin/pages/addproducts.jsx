@@ -176,289 +176,308 @@ const onSubmit = async (data) => {
   }
 };
 
-  return (
-    <div className="container-fluid p-3">
-      {serverError && (
-        <div
-          className="alert alert-danger d-flex align-items-center gap-2"
-          role="alert"
-        >
-          <span>{serverError}</span>
-        </div>
-      )}
-      {successMessage && (
-        <div
-          className="alert alert-success d-flex align-items-center gap-2"
-          role="status"
-        >
-          <span>{successMessage}</span>
-        </div>
-      )}
-      <form onSubmit={handleSubmit(onSubmit)} noValidate>
-        <div className="row g-3">
-          <div className="col-12 col-lg-7">
-            <div className="card border-0 shadow-sm">
-              <div className="card-body p-3 p-md-4">
-                <h5 className="mb-3">Product Details</h5>
-                <div className="mb-3">
-                  <label className="form-label">
-                    Product Title <span className="text-danger">*</span>
+
+return (
+  <div className="container-fluid px-0 py-2">
+    <div className="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+      <div>
+        <span className="text-secondary small">Catalog Inventory</span>
+        <h1 className="fs-4 fw-semibold mb-1">Add Product</h1>
+        <p className="text-secondary small mb-0">
+          Add a new product to your store inventory.
+        </p>
+      </div>
+    </div>
+
+    {serverError && (
+      <div className="alert alert-danger py-2 small">{serverError}</div>
+    )}
+
+    {successMessage && (
+      <div className="alert alert-success py-2 small">{successMessage}</div>
+    )}
+
+    <form onSubmit={handleSubmit(onSubmit)} noValidate>
+      <div className="row g-3">
+        <div className="col-12 col-lg-7">
+          <div className="card border rounded-3 shadow-none h-100">
+            <div className="card-body p-3 p-md-4">
+              <h2 className="fs-6 fw-semibold mb-3">Product Details</h2>
+
+              <div className="mb-3">
+                <label className="form-label small fw-medium">
+                  Product Title <span className="text-danger">*</span>
+                </label>
+                <input
+                  type="text"
+                  className={`form-control ${errors.name ? "is-invalid" : ""}`}
+                  placeholder="Enter product name"
+                  {...register("name", {
+                    required: "Product name is required",
+                    minLength: {
+                      value: 3,
+                      message: "Title must be at least 3 characters",
+                    },
+                    maxLength: {
+                      value: 100,
+                      message: "Title cannot exceed 100 characters",
+                    },
+                  })}
+                />
+                {errors.name && (
+                  <div className="invalid-feedback">{errors.name.message}</div>
+                )}
+              </div>
+
+              <div className="row g-3 mb-3">
+                <div className="col-sm-6">
+                  <label className="form-label small fw-medium">
+                    Price (PKR) *
                   </label>
                   <input
-                    type="text"
-                    className={`form-control ${errors.name ? "is-invalid" : ""}`}
-                    placeholder="Enter product name"
-                    {...register("name", {
-                      required: "Product name is required",
-                      minLength: {
-                        value: 3,
-                        message: "Title must be at least 3 characters",
+                    type="number"
+                    min="1"
+                    step="any"
+                    className={`form-control ${errors.price ? "is-invalid" : ""}`}
+                    placeholder="Enter price"
+                    {...register("price", {
+                      required: "Price is required",
+                      valueAsNumber: true,
+                      min: {
+                        value: 1,
+                        message: "Price must be greater than 0",
                       },
-                      maxLength: {
+                      validate: (v) =>
+                        Number.isFinite(v) || "Enter a valid price",
+                    })}
+                  />
+                  {errors.price && (
+                    <div className="invalid-feedback">{errors.price.message}</div>
+                  )}
+                </div>
+
+                <div className="col-sm-6">
+                  <label className="form-label small fw-medium">
+                    Discount (%)
+                  </label>
+                  <input
+                    type="number"
+                    min="0"
+                    max="100"
+                    placeholder="0"
+                    className={`form-control ${errors.discountPercentage ? "is-invalid" : ""}`}
+                    {...register("discountPercentage", {
+                      valueAsNumber: true,
+                      min: {
+                        value: 0,
+                        message: "Discount cannot be negative",
+                      },
+                      max: {
                         value: 100,
-                        message: "Title cannot exceed 100 characters",
+                        message: "Discount cannot exceed 100%",
                       },
+                      validate: (v) =>
+                        Number.isFinite(v) || "Enter a valid percentage",
                     })}
                   />
-                  {errors.name && (
+                  {errors.discountPercentage && (
                     <div className="invalid-feedback">
-                      {errors.name.message}
+                      {errors.discountPercentage.message}
                     </div>
                   )}
                 </div>
-                <div className="row g-3 mb-3">
-                  <div className="col-12 col-sm-6">
-                    <label className="form-label">Price (PKR) *</label>
-                    <input
-                      type="number"
-                      min="1"
-                      step="any"
-                      className={`form-control ${errors.price ? "is-invalid" : ""}`}
-                      placeholder="Enter price"
-                      {...register("price", {
-                        required: "Price is required",
-                        valueAsNumber: true,
-                        min: {
-                          value: 1,
-                          message: "Price must be greater than 0",
-                        },
-                        validate: (v) =>
-                          Number.isFinite(v) || "Enter a valid price",
-                      })}
-                    />
-                    {errors.price && (
-                      <div className="invalid-feedback">
-                        {errors.price.message}
-                      </div>
-                    )}
-                  </div>
-                  {/* discount */}
-                  <div className="col-12 col-sm-6">
-                    <label className="form-label">Discount (%)</label>
-                    <input
-                      type="number"
-                      min="0"
-                      max="100"
-                      placeholder="0"
-                      className={`form-control ${errors.discountPercentage ? "is-invalid" : ""}`}
-                      {...register("discountPercentage", {
-                        valueAsNumber: true,
-                        min: {
-                          value: 0,
-                          message: "Discount cannot be negative",
-                        },
-                        max: {
-                          value: 100,
-                          message: "Discount cannot exceed 100%",
-                        },
-                        validate: (v) =>
-                          Number.isFinite(v) || "Enter a valid percentage",
-                      })}
-                    />
-                    {errors.discountPercentage && (
-                      <div className="invalid-feedback">
-                        {errors.discountPercentage.message}
-                      </div>
-                    )}
-                  </div>
 
-                  {/* stock */}
-                  <div className="col-12 col-sm-12">
-                    <label className="form-label">Stock</label>
-                    <input
-                      type="number"
-                      min="0"
-                      max="100"
-                      placeholder="0"
-                      className={`form-control ${errors.stock ? "is-invalid" : ""}`}
-                      {...register("stock", {
-                        valueAsNumber: true,
-                        min: {
-                          value: 0,
-                          message: "stock cannot be negative",
-                        },
-                        validate: (v) =>
-                          Number.isFinite(v) || "Enter a valid number",
-                      })}
-                    />
-                    {errors.stock && (
-                      <div className="invalid-feedback">
-                        {errors.stock.message}
-                      </div>
-                    )}
-                  </div>
-                </div>
-
-                {finalPricePreview > 0 && (
-                  <div className="bg-light border rounded p-3 mb-3 d-flex justify-content-between align-items-center flex-wrap gap-2">
-                    <span className="text-muted">
-                      Calculated Customer Price:
-                    </span>
-                    <span className="fw-semibold">
-                      PKR {Number(finalPricePreview).toLocaleString("en-PK")}
-                      {Number(watchDiscount) > 0 && (
-                        <span className="badge text-bg-success ms-2">
-                          {watchDiscount}% OFF
-                        </span>
-                      )}
-                    </span>
-                  </div>
-                )}
-                {/* category */}
-                <div className="mb-3">
-                  <label className="form-label">Category Collection *</label>
-                  <select
-                    className={`form-select ${errors.Category ? "is-invalid" : ""}`}
-                    {...register("Category", {
-                      required: "Please assign a category",
-                    })}
-                  >
-                    <option value="">Select collection...</option>
-                    {category?.map((item) => (
-                      <option key={item._id} value={item._id}>
-                        {item.name}
-                      </option>
-                    ))}
-                  </select>
-                  {errors.Category && (
-                    <div className="invalid-feedback">
-                      {errors.Category.message}
-                    </div>
-                  )}
-                </div>
-                {/* sizes */}
-                <div className="mb-3">
-                  <label className="form-label">Available Sizes *</label>
-                  <div className="d-flex flex-wrap gap-2">
-                    {allowedSizes.map((size) => {
-                      const active = selectedSizes.includes(size);
-
-                      return (
-                        <button
-                          type="button"
-                          key={size}
-                          className={`btn btn-sm ${active ? "btn-dark" : "btn-outline-secondary"}`}
-                          onClick={() => toggleSize(size)}
-                          aria-pressed={active}
-                        >
-                          {size}
-                        </button>
-                      );
-                    })}
-                  </div>
-                  <small className="text-muted d-block mt-2">
-                    Click size buttons to toggle availability.
-                  </small>
-                </div>
-                {/* desc */}
-                <div>
-                  <label className="form-label">Product Description *</label>
-                  <textarea
-                    rows={4}
-                    placeholder="Fabric details, embellishments, cut, and care instructions..."
-                    className={`form-control ${errors.description ? "is-invalid" : ""}`}
-                    {...register("description", {
-                      required: "Description is required",
-                      minLength: {
-                        value: 10,
-                        message: "Description must be at least 10 characters",
+                <div className="col-sm-6">
+                  <label className="form-label small fw-medium">Stock</label>
+                  <input
+                    type="number"
+                    min="0"
+                    max="100"
+                    placeholder="0"
+                    className={`form-control ${errors.stock ? "is-invalid" : ""}`}
+                    {...register("stock", {
+                      valueAsNumber: true,
+                      min: {
+                        value: 0,
+                        message: "Stock cannot be negative",
                       },
-                      maxLength: {
-                        value: 2000,
-                        message: "Description cannot exceed 2000 characters",
-                      },
+                      validate: (v) =>
+                        Number.isFinite(v) || "Enter a valid number",
                     })}
                   />
-                  {errors.description && (
-                    <div className="invalid-feedback">
-                      {errors.description.message}
-                    </div>
+                  {errors.stock && (
+                    <div className="invalid-feedback">{errors.stock.message}</div>
                   )}
                 </div>
               </div>
-            </div>
-          </div>
-          <div className="col-12 col-lg-5">
-            <div className="card border-0 shadow-sm">
-              <div className="card-body p-3 p-md-4">
-                <div className="d-flex justify-content-between align-items-center mb-3">
-                  <h5 className="mb-0">Media & Photography</h5>
-                  <span className="badge text-bg-light border">
-                    {images.length} / 6 Images
+
+              {finalPricePreview > 0 && (
+                <div className="bg-light border rounded-3 p-3 mb-3 d-flex justify-content-between align-items-center flex-wrap gap-2">
+                  <span className="small text-secondary">
+                    Calculated Customer Price
+                  </span>
+                  <span className="fw-semibold">
+                    PKR {Number(finalPricePreview).toLocaleString("en-PK")}
+                    {Number(watchDiscount) > 0 && (
+                      <span className="badge bg-success ms-2">
+                        {watchDiscount}% OFF
+                      </span>
+                    )}
                   </span>
                 </div>
-                <p className="text-muted small">
-                  Upload clear product images. First image serves as the
-                  storefront cover.
-                </p>
-                <label className="border border-2 border-dashed rounded p-4 text-center d-block">
-                  <input
-                    type="file"
-                    accept="image/jpeg,image/png,image/webp"
-                    multiple
-                    onChange={handleImages}
-                    hidden
-                  />
-                  <span className="fw-semibold d-block">
-                    Click to upload media
-                  </span>
-                  <small className="text-muted">
-                    JPG, PNG, WEBP (Max 2 MB each, up to 6 total)
-                  </small>
+              )}
+
+              <div className="mb-3">
+                <label className="form-label small fw-medium">
+                  Category Collection *
                 </label>
-                {previews.length > 0 && (
-                  <div className="row g-2 mt-2">
-                    {previews.map((src, index) => (
-                      <div className="col-4" key={src}>
-                        <div className="border rounded p-1 position-relative">
+                <select
+                  className={`form-select ${errors.Category ? "is-invalid" : ""}`}
+                  {...register("Category", {
+                    required: "Please assign a category",
+                  })}
+                >
+                  <option value="">Select collection</option>
+                  {category?.map((item) => (
+                    <option key={item._id} value={item._id}>
+                      {item.name}
+                    </option>
+                  ))}
+                </select>
+                {errors.Category && (
+                  <div className="invalid-feedback">
+                    {errors.Category.message}
+                  </div>
+                )}
+              </div>
+
+              <div className="mb-3">
+                <label className="form-label small fw-medium d-block">
+                  Available Sizes *
+                </label>
+                <div className="d-flex flex-wrap gap-2">
+                  {allowedSizes.map((size) => {
+                    const active = selectedSizes.includes(size);
+
+                    return (
+                      <button
+                        type="button"
+                        key={size}
+                        className={`btn btn-sm px-3 ${active ? "btn-dark" : "btn-outline-secondary"}`}
+                        onClick={() => toggleSize(size)}
+                        aria-pressed={active}
+                      >
+                        {size}
+                      </button>
+                    );
+                  })}
+                </div>
+                <small className="text-secondary d-block mt-2">
+                  Select the available product sizes.
+                </small>
+              </div>
+
+              <div>
+                <label className="form-label small fw-medium">
+                  Product Description *
+                </label>
+                <textarea
+                  rows={4}
+                  placeholder="Fabric details, embellishments, cut, and care instructions..."
+                  className={`form-control ${errors.description ? "is-invalid" : ""}`}
+                  {...register("description", {
+                    required: "Description is required",
+                    minLength: {
+                      value: 10,
+                      message: "Description must be at least 10 characters",
+                    },
+                    maxLength: {
+                      value: 2000,
+                      message: "Description cannot exceed 2000 characters",
+                    },
+                  })}
+                />
+                {errors.description && (
+                  <div className="invalid-feedback">
+                    {errors.description.message}
+                  </div>
+                )}
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div className="col-12 col-lg-5">
+          <div className="card border rounded-3 shadow-none h-100">
+            <div className="card-body p-3 p-md-4">
+              <div className="d-flex justify-content-between align-items-center mb-2">
+                <h2 className="fs-6 fw-semibold mb-0">Product Images</h2>
+                <span className="small text-secondary">
+                  {images.length} / 6
+                </span>
+              </div>
+
+              <p className="text-secondary small mb-3">
+                Upload product images. The first image will be used as the
+                storefront cover.
+              </p>
+
+              <label className="border rounded-3 p-4 text-center d-block">
+                <input
+                  type="file"
+                  accept="image/jpeg,image/png,image/webp"
+                  multiple
+                  onChange={handleImages}
+                  hidden
+                />
+                <span className="fw-medium small d-block mb-1">
+                  Click to upload images
+                </span>
+                <small className="text-secondary">
+                  JPG, PNG, WEBP · Max 2 MB each · Up to 6 images
+                </small>
+              </label>
+
+              {previews.length > 0 && (
+                <div className="row g-2 mt-2">
+                  {previews.map((src, index) => (
+                    <div className="col-4" key={src}>
+                      <div className="border rounded-2 p-1">
+                        <div className="position-relative">
                           <img
                             src={src}
                             alt={`Preview ${index + 1}`}
                             className="img-fluid rounded w-100"
+                            style={{ aspectRatio: "3/4", objectFit: "cover" }}
                           />
                           <button
                             type="button"
                             className="btn btn-sm btn-danger position-absolute top-0 end-0 m-1"
                             onClick={() => removeImage(index)}
                             title="Remove image"
-                          ></button>
-                          {index === 0 && (
-                            <span className="badge text-bg-dark mt-1">
-                              COVER
-                            </span>
-                          )}
+                          >
+                            ×
+                          </button>
                         </div>
+                        {index === 0 && (
+                          <span className="small text-secondary d-block mt-1">
+                            Cover
+                          </span>
+                        )}
                       </div>
-                    ))}
-                  </div>
-                )}
-              </div>
+                    </div>
+                  ))}
+                </div>
+              )}
             </div>
           </div>
-          <div className="d-flex justify-content-end gap-2 mt-4">
+        </div>
+
+        <div className="col-12">
+          <div className="d-flex justify-content-end gap-2">
             <button
               type="button"
-              className="btn btn-outline-secondary"
+              className="btn btn-light border"
               onClick={clearForm}
               disabled={loading}
             >
@@ -472,10 +491,7 @@ const onSubmit = async (data) => {
             >
               {loading ? (
                 <>
-                  <span
-                    className="spinner-border spinner-border-sm me-2"
-                    role="status"
-                  />
+                  <span className="spinner-border spinner-border-sm me-2" />
                   Publishing...
                 </>
               ) : (
@@ -484,7 +500,9 @@ const onSubmit = async (data) => {
             </button>
           </div>
         </div>
-      </form>
-    </div>
-  );
+      </div>
+    </form>
+  </div>
+);
+
 }

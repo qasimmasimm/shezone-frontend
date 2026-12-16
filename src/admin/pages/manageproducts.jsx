@@ -3,19 +3,24 @@ import AdminProduct from "../components/productcard";
 
 export default function ManageProducts() {
   return (
-    <div className="d-flex flex-column gap-3">
-      <div className=" m-0">
+    <div className="container-fluid px-0 py-2">
+      <div className="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
         <div>
-          <span className="">Catalog Inventory</span>
-          <h1 className="">Manage Products</h1>
-          <p className="">
-            Search, filter, update details, pricing, sizes, and remove products.
+          <span className="text-secondary small">Catalog Inventory</span>
+          <h1 className="fs-4 fw-semibold mb-1">Manage Products</h1>
+          <p className="text-secondary small mb-0">
+            Search, update pricing, sizes and manage your products.
           </p>
         </div>
-        <Link to="/admin/add-products" className="btn btn-dark">
-          <span>Add New Product</span>
+
+        <Link
+          to="/admin/add-products"
+          className="btn btn-dark btn-sm px-3 py-2 text-decoration-none"
+        >
+          Add New Product
         </Link>
       </div>
+
       <AdminProduct />
     </div>
   );

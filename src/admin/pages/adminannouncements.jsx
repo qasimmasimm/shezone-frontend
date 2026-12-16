@@ -84,7 +84,7 @@ export default function AdminAnnouncement() {
             text: formData.text.trim(),
             link: formData.link,
           }),
-        }
+        },
       );
 
       const result = await response.json();
@@ -100,11 +100,9 @@ export default function AdminAnnouncement() {
         setAnnouncement(
           editing
             ? Announcement.map((item) =>
-                item._id === savedAnnouncement._id
-                  ? savedAnnouncement
-                  : item
+                item._id === savedAnnouncement._id ? savedAnnouncement : item,
               )
-            : [savedAnnouncement]
+            : [savedAnnouncement],
         );
       }
 
@@ -112,7 +110,7 @@ export default function AdminAnnouncement() {
         result.message ||
           (editing
             ? "Announcement updated successfully"
-            : "Announcement created successfully")
+            : "Announcement created successfully"),
       );
 
       clearForm();
@@ -127,7 +125,7 @@ export default function AdminAnnouncement() {
   // Delete announcement
   const handleDelete = async () => {
     const confirmed = window.confirm(
-      "Are you sure you want to remove this announcement?"
+      "Are you sure you want to remove this announcement?",
     );
 
     if (!confirmed) return;
@@ -143,7 +141,7 @@ export default function AdminAnnouncement() {
           method: "DELETE",
           credentials: "include",
           headers: getHeaders(),
-        }
+        },
       );
 
       const result = await response.json();
@@ -164,149 +162,157 @@ export default function AdminAnnouncement() {
     }
   };
 
-  return (
-    <div className="container-fluid py-3">
-      <h3 className="mb-4">Manage Announcement</h3>
+return (
+  <div className="container-fluid px-0 py-2">
+    <div className="mb-4">
+      <span className="text-secondary small">Store Settings</span>
+      <h1 className="fs-4 fw-semibold mb-1">Announcement Bar</h1>
+      <p className="text-secondary small mb-0">
+        Manage the announcement displayed on your storefront.
+      </p>
+    </div>
 
-      {error && <div className="alert alert-danger">{error}</div>}
-      {success && <div className="alert alert-success">{success}</div>}
+    {error && (
+      <div className="alert alert-danger py-2 small">{error}</div>
+    )}
 
-      {/* Current Announcement */}
-      <div className="card mb-4">
-        <div className="card-header bg-white">
-          <h5 className="mb-0">Current Announcement</h5>
-        </div>
+    {success && (
+      <div className="alert alert-success py-2 small">{success}</div>
+    )}
 
-        <div className="card-body">
-          {announcement ? (
-            <>
-              <p className="mb-2">{announcement.text}</p>
+    {announcement && (
+      <div className="card border rounded-3 shadow-none mb-3">
+        <div className="card-body p-3 p-md-4">
+          <div className="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+            <h2 className="fs-6 fw-semibold mb-0">Current Announcement</h2>
+            <span className="badge bg-light text-secondary border fw-normal">
+              Active
+            </span>
+          </div>
 
-              <p className="text-muted">
-                Link: {announcement.link}
-              </p>
+          <p className="mb-2">{announcement.text}</p>
 
-              <div className="d-flex gap-2">
-                <Button
-                  variant="outline-dark"
-                  onClick={handleEdit}
-                  disabled={loading}
-                >
-                  Edit
-                </Button>
+          <p className="small text-secondary mb-3">
+            Link: {announcement.link}
+          </p>
 
-                <Button
-                  variant="outline-danger"
-                  onClick={handleDelete}
-                  disabled={loading}
-                >
-                  Remove
-                </Button>
-              </div>
-            </>
-          ) : (
-            <p className="text-muted mb-0">
-              No announcement is currently active.
-            </p>
-          )}
+          <div className="d-flex gap-2">
+            <Button
+              size="sm"
+              variant="outline-dark"
+              onClick={handleEdit}
+              disabled={loading}
+            >
+              Edit
+            </Button>
+
+            <Button
+              size="sm"
+              variant="outline-danger"
+              onClick={handleDelete}
+              disabled={loading}
+            >
+              Remove
+            </Button>
+          </div>
         </div>
       </div>
+    )}
 
-      {/* Add / Edit Form */}
-      {(!announcement || editing) && (
-        <div className="card">
-          <div className="card-header bg-white">
-            <h5 className="mb-0">
-              {editing ? "Edit Announcement" : "Add Announcement"}
-            </h5>
-          </div>
+    {(!announcement || editing) && (
+      <div className="card border rounded-3 shadow-none">
+        <div className="card-body p-3 p-md-4">
+          <h2 className="fs-6 fw-semibold mb-3">
+            {editing ? "Edit Announcement" : "Add Announcement"}
+          </h2>
 
-          <div className="card-body">
-            <form onSubmit={handleSubmit(onSubmit)}>
-              {/* Announcement Text */}
-              <div className="mb-3">
-                <label className="form-label">
-                  Announcement Text
-                </label>
+          <form onSubmit={handleSubmit(onSubmit)}>
+            <div className="mb-3">
+              <label className="form-label small fw-medium">
+                Announcement Text
+              </label>
 
-                <textarea
-                  className="form-control"
-                  rows="3"
-                  placeholder="Enter announcement text"
-                  {...register("text", {
-                    required: "Announcement text is required",
-                    validate: (value) =>
-                      value.trim().length > 0 ||
-                      "Announcement cannot be empty",
-                  })}
-                />
+              <textarea
+                className="form-control"
+                rows="3"
+                placeholder="Enter announcement text"
+                {...register("text", {
+                  required: "Announcement text is required",
+                  validate: (value) =>
+                    value.trim().length > 0 ||
+                    "Announcement cannot be empty",
+                })}
+              />
 
-                {errors.text && (
-                  <small className="text-danger">
-                    {errors.text.message}
-                  </small>
-                )}
-              </div>
+              {errors.text && (
+                <small className="text-danger">{errors.text.message}</small>
+              )}
+            </div>
 
-             <div className="mb-3">
-  <label className="form-label">Announcement Link</label>
+            <div className="mb-3">
+              <label className="form-label small fw-medium">
+                Announcement Link
+              </label>
 
-  <select
-    className="form-select"
-    {...register("link", {
-      required: "Please select a link",
-    })}
-  >
-    <option value="/shop">Shop</option>
-    <option value="/shop/casual-pret">Casual Pret</option>
-    <option value="/shop/formal-wear">Formal Wear</option>
-    <option value="/shop/luxury-pret">Luxury Pret</option>
-    <option value="/shop/printed-collection">Printed Collection</option>
-    <option value="/shop/embroidered-collection">Embroidered Collection</option>
-    <option value="/shop/2-piece-suits">2 Piece Suits</option>
-    <option value="/shop/3-piece-suits">3 Piece Suits</option>
-    <option value="/shop/unstitched">Unstitched</option>
-    <option value="/shop/best-sellers">Best Sellers</option>
-    <option value="/shop/new-arrivals">New Arrivals</option>
-    <option value="/shop/maxis-gowns">Maxis & Gowns</option>
-    <option value="/shop/kurtas">Kurtas</option>
-    <option value="/shop/sale">Sale</option>
-  </select>
+              <select
+                className="form-select"
+                {...register("link", {
+                  required: "Please select a link",
+                })}
+              >
+                <option value="/shop">Shop</option>
+                <option value="/shop/casual-pret">Casual Pret</option>
+                <option value="/shop/formal-wear">Formal Wear</option>
+                <option value="/shop/luxury-pret">Luxury Pret</option>
+                <option value="/shop/printed-collection">Printed Collection</option>
+                <option value="/shop/embroidered-collection">Embroidered Collection</option>
+                <option value="/shop/2-piece-suits">2 Piece Suits</option>
+                <option value="/shop/3-piece-suits">3 Piece Suits</option>
+                <option value="/shop/unstitched">Unstitched</option>
+                <option value="/shop/best-sellers">Best Sellers</option>
+                <option value="/shop/new-arrivals">New Arrivals</option>
+                <option value="/shop/maxis-gowns">Maxis & Gowns</option>
+                <option value="/shop/kurtas">Kurtas</option>
+                <option value="/shop/sale">Sale</option>
+              </select>
 
-  {errors.link && (
-    <small className="text-danger">{errors.link.message}</small>
-  )}
-</div>
+              {errors.link && (
+                <small className="text-danger">{errors.link.message}</small>
+              )}
+            </div>
 
-              {/* Buttons */}
-              <div className="d-flex justify-content-end gap-2">
-                {editing && (
-                  <Button
-                    type="button"
-                    variant="secondary"
-                    onClick={clearForm}
-                    disabled={loading}
-                  >
-                    Cancel
-                  </Button>
-                )}
-
+            <div className="d-flex justify-content-end gap-2">
+              {editing && (
                 <Button
-                  type="submit"
-                  variant="dark"
+                  type="button"
+                  size="sm"
+                  variant="light"
+                  className="border"
+                  onClick={clearForm}
                   disabled={loading}
                 >
-                  {loading
-                    ? "Saving..."
-                    : editing
+                  Cancel
+                </Button>
+              )}
+
+              <Button
+                type="submit"
+                size="sm"
+                variant="dark"
+                disabled={loading}
+              >
+                {loading
+                  ? "Saving..."
+                  : editing
                     ? "Update Announcement"
                     : "Publish Announcement"}
-                </Button>
-              </div>
-            </form>
-          </div>
+              </Button>
+            </div>
+          </form>
         </div>
-      )}
-    </div>
-  );
+      </div>
+    )}
+  </div>
+);
+
 }

@@ -214,182 +214,225 @@ export default function AdminBanners() {
     }
   };
 
-  return (
-    <div className="container-fluid py-3">
-      <h3 className="mb-4">Manage Banners</h3>
+ 
+return (
+  <div className="container-fluid px-0 py-2">
+    <div className="mb-4">
+      <span className="text-secondary small">Store Settings</span>
+      <h1 className="fs-4 fw-semibold mb-1">Manage Banners</h1>
+      <p className="text-secondary small mb-0">
+        Add and update desktop and mobile storefront banners.
+      </p>
+    </div>
 
-      <div className="card mb-4">
-        <div className="card-header bg-white py-3">
-          <h5 className="mb-0">
-            {editingId ? "Edit Banner" : "Add New Banner"}
-          </h5>
-        </div>
+    {error && (
+      <div className="alert alert-danger py-2 small">{error}</div>
+    )}
 
-        <div className="card-body">
-          {error && <div className="alert alert-danger">{error}</div>}
+    {success && (
+      <div className="alert alert-success py-2 small">{success}</div>
+    )}
 
-          {success && <div className="alert alert-success">{success}</div>}
+    <div className="card border rounded-3 shadow-none mb-4">
+      <div className="card-body p-3 p-md-4">
+        <h2 className="fs-6 fw-semibold mb-3">
+          {editingId ? "Edit Banner" : "Add New Banner"}
+        </h2>
 
-          <form onSubmit={handleSubmit}>
-            <div className="row g-3">
-              <div className="col-md-6">
-                <label className="form-label">Desktop Banner Image</label>
-                <input
-                  type="file"
-                  className="form-control"
-                  accept="image/jpeg,image/png,image/webp"
-                  onChange={(e) =>
-                    setDesktopImage(e.target.files[0] || null)
-                  }
-                  required={!editingId}
-                />
-                {editingId && (
-                  <small className="text-muted">
-                    Leave empty to keep the current image.
-                  </small>
-                )}
-              </div>
-
-              <div className="col-md-6">
-                <label className="form-label">Mobile Banner Image</label>
-                <input
-                  type="file"
-                  className="form-control"
-                  accept="image/jpeg,image/png,image/webp"
-                  onChange={(e) =>
-                    setMobileImage(e.target.files[0] || null)
-                  }
-                  required={!editingId}
-                />
-                {editingId && (
-                  <small className="text-muted">
-                    Leave empty to keep the current image.
-                  </small>
-                )}
-              </div>
-
-              <div className="col-md-6">
-                <label className="form-label">Banner Link</label>
-                <select
-                  name="link"
-                  className="form-select"
-                  value={formData.link}
-                  onChange={handleChange}
-                  required
-                >
-                  {bannerLinks.map((link) => (
-                    <option key={link} value={link}>
-                      {link}
-                    </option>
-                  ))}
-                </select>
-              </div>
-
-              <div className="col-md-6">
-                <label className="form-label">Alt Text</label>
-                <input
-                  type="text"
-                  name="alt"
-                  className="form-control"
-                  value={formData.alt}
-                  onChange={handleChange}
-                  placeholder="Fashion Collection"
-                />
-              </div>
-            </div>
-
-            <div className="d-flex justify-content-end gap-2 mt-4">
+        <form onSubmit={handleSubmit}>
+          <div className="row g-3">
+            <div className="col-md-6">
+              <label className="form-label small fw-medium">
+                Desktop Banner Image
+              </label>
+              <input
+                type="file"
+                className="form-control"
+                accept="image/jpeg,image/png,image/webp"
+                onChange={(e) =>
+                  setDesktopImage(e.target.files[0] || null)
+                }
+                required={!editingId}
+              />
               {editingId && (
-                <Button
-                  type="button"
-                  variant="secondary"
-                  onClick={clearForm}
-                  disabled={loading}
-                >
-                  Cancel
-                </Button>
+                <small className="text-secondary">
+                  Leave empty to keep the current image.
+                </small>
               )}
+            </div>
 
-              <Button type="submit" variant="dark" disabled={loading}>
-                {loading
-                  ? "Saving..."
-                  : editingId
-                    ? "Update Banner"
-                    : "Add Banner"}
+            <div className="col-md-6">
+              <label className="form-label small fw-medium">
+                Mobile Banner Image
+              </label>
+              <input
+                type="file"
+                className="form-control"
+                accept="image/jpeg,image/png,image/webp"
+                onChange={(e) =>
+                  setMobileImage(e.target.files[0] || null)
+                }
+                required={!editingId}
+              />
+              {editingId && (
+                <small className="text-secondary">
+                  Leave empty to keep the current image.
+                </small>
+              )}
+            </div>
+
+            <div className="col-md-6">
+              <label className="form-label small fw-medium">
+                Banner Link
+              </label>
+              <select
+                name="link"
+                className="form-select"
+                value={formData.link}
+                onChange={handleChange}
+                required
+              >
+                {bannerLinks.map((link) => (
+                  <option key={link} value={link}>
+                    {link}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            <div className="col-md-6">
+              <label className="form-label small fw-medium">
+                Alt Text
+              </label>
+              <input
+                type="text"
+                name="alt"
+                className="form-control"
+                value={formData.alt}
+                onChange={handleChange}
+                placeholder="Fashion Collection"
+              />
+            </div>
+          </div>
+
+          <div className="d-flex justify-content-end gap-2 mt-4">
+            {editingId && (
+              <Button
+                type="button"
+                size="sm"
+                variant="light"
+                className="border"
+                onClick={clearForm}
+                disabled={loading}
+              >
+                Cancel
               </Button>
-            </div>
-          </form>
-        </div>
-      </div>
+            )}
 
-      {/* Existing Banners */}
-      <div className="card">
-        <div className="card-header bg-white py-3">
-          <h5 className="mb-0">Existing Banners</h5>
-        </div>
-
-        <div className="card-body">
-          {bannersLoading ? (
-            <p>Loading banners...</p>
-          ) : banners.length === 0 ? (
-            <p className="text-muted mb-0">No banners available.</p>
-          ) : (
-            <div className="row g-4">
-              {banners.map((banner) => (
-                <div className="col-12 col-lg-6" key={banner._id}>
-                  <div className="border rounded p-3 h-100">
-                    <h6>{banner.alt}</h6>
-
-                    <div className="row g-2">
-                      <div className="col-8">
-                        <p className="small text-muted">Desktop</p>
-                        <img
-                          src={getImageSrc(banner.desktopImage)}
-                          alt={banner.alt}
-                          className="img-fluid rounded"
-                        />
-                      </div>
-
-                      <div className="col-4">
-                        <p className="small text-muted">Mobile</p>
-                        <img
-                          src={getImageSrc(banner.mobileImage)}
-                          alt={banner.alt}
-                          className="img-fluid rounded"
-                        />
-                      </div>
-                    </div>
-
-                    <p className="small mt-3 mb-3">
-                      <strong>Link:</strong> {banner.link}
-                    </p>
-
-                    <div className="d-flex gap-2">
-                      <Button
-                        size="sm"
-                        variant="outline-dark"
-                        onClick={() => handleEdit(banner)}
-                        disabled={loading}
-                      >
-                        Edit
-                      </Button>
-
-                      <Button
-                        size="sm"
-                        variant="outline-danger"
-                        onClick={() => handleDelete(banner._id)}
-                        disabled={loading}
-                      >
-                        Delete
-                      </Button>
-                    </div>
-                  </div>
-                </div>
-              ))}
-            </div>
-          )}
-        </div>
+            <Button
+              type="submit"
+              size="sm"
+              variant="dark"
+              disabled={loading}
+            >
+              {loading
+                ? "Saving..."
+                : editingId
+                  ? "Update Banner"
+                  : "Add Banner"}
+            </Button>
+          </div>
+        </form>
       </div>
     </div>
-  );
+
+    <div className="card border rounded-3 shadow-none">
+      <div className="card-body p-3 p-md-4">
+        <div className="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+          <h2 className="fs-6 fw-semibold mb-0">Existing Banners</h2>
+          <span className="small text-secondary">
+            {banners.length} Banners
+          </span>
+        </div>
+
+        {bannersLoading ? (
+          <p className="small text-secondary mb-0">Loading banners...</p>
+        ) : banners.length === 0 ? (
+          <p className="small text-secondary mb-0">
+            No banners available.
+          </p>
+        ) : (
+          <div className="row g-3">
+            {banners.map((banner) => (
+              <div className="col-12 col-lg-6" key={banner._id}>
+                <div className="border rounded-3 p-3 h-100">
+                  <h3 className="fs-6 fw-semibold mb-3">
+                    {banner.alt || "Untitled Banner"}
+                  </h3>
+
+                  <div className="row g-2">
+                    <div className="col-8">
+                      <small className="text-secondary d-block mb-2">
+                        Desktop
+                      </small>
+                      <img
+                        src={getImageSrc(banner.desktopImage)}
+                        alt={banner.alt}
+                        className="img-fluid rounded-2 w-100"
+                        style={{
+                          aspectRatio: "16 / 6",
+                          objectFit: "cover",
+                        }}
+                      />
+                    </div>
+
+                    <div className="col-4">
+                      <small className="text-secondary d-block mb-2">
+                        Mobile
+                      </small>
+                      <img
+                        src={getImageSrc(banner.mobileImage)}
+                        alt={banner.alt}
+                        className="img-fluid rounded-2 w-100"
+                        style={{
+                          aspectRatio: "3 / 5",
+                          objectFit: "cover",
+                        }}
+                      />
+                    </div>
+                  </div>
+
+                  <p className="small text-secondary mt-3 mb-3">
+                    Link: {banner.link}
+                  </p>
+
+                  <div className="d-flex gap-2">
+                    <Button
+                      size="sm"
+                      variant="outline-dark"
+                      onClick={() => handleEdit(banner)}
+                      disabled={loading}
+                    >
+                      Edit
+                    </Button>
+
+                    <Button
+                      size="sm"
+                      variant="outline-danger"
+                      onClick={() => handleDelete(banner._id)}
+                      disabled={loading}
+                    >
+                      Delete
+                    </Button>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
+      </div>
+    </div>
+  </div>
+);
+
 }

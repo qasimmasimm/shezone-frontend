@@ -62,7 +62,7 @@ function App() {
             )
           }
         >
-          <Route index element={<Dashboard />} />
+          <Route index element={<Dashboard user={user} />} />
           <Route path="/admin/add-products" element={<AddProducts />} />
           <Route path="/admin/products-settings" element={<ManageProducts />} />
           <Route path="/admin/banners" element={<AdminBanner />} />
